@@ -2,7 +2,7 @@ import { decodeInput } from '@oh-my-pi/pi-tui/driver/input/decoder';
 import type { ExtensionAPI, ExtensionContext, ExtensionUiHost } from '@oh-my-pi/pi-coding-agent';
 import { findScopedSettings, withActiveSettings } from '@oh-my-pi/pi-coding-agent/config/settings';
 import type { Settings } from '@oh-my-pi/pi-coding-agent/config/settings';
-import { cfgDisplayHideToolActivity } from '@oh-my-pi/pi-coding-agent/modes/settings';
+import { cfgDisplayToolActivity } from '@oh-my-pi/pi-coding-agent/modes/settings';
 import { ActivityHistory, TIMING_ENTRY, timingFor } from './history';
 import type { ActivityCall } from './history';
 import { ActivityViewer, isLive, liveWidget } from './viewer';
@@ -59,7 +59,7 @@ function activity(pi: ExtensionAPI) {
 		}
 
 		scopedSettings = next;
-		removeSettingsListener = cfgDisplayHideToolActivity.listen(next, () => withActiveSettings(next, () => refresh()));
+		removeSettingsListener = cfgDisplayToolActivity.listen(next, () => withActiveSettings(next, () => refresh()));
 	}
 
 	function shouldShowWidget(live: boolean) {
@@ -71,7 +71,7 @@ function activity(pi: ExtensionAPI) {
 			return true;
 		}
 
-		return cfgDisplayHideToolActivity.get(scopedSettings);
+		return cfgDisplayToolActivity.get(scopedSettings) === 'hidden';
 	}
 
 	function syncWidget(ctx: ExtensionContext, live: boolean) {

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { Settings, withActiveSettings } from '@oh-my-pi/pi-coding-agent/config/settings';
-import { cfgDisplayHideToolActivity } from '@oh-my-pi/pi-coding-agent/modes/settings';
+import { cfgDisplayToolActivity } from '@oh-my-pi/pi-coding-agent/modes/settings';
 import activity from './activities';
 import type { ActivityTiming } from './history';
 import type { ActivityViewer } from './viewer';
@@ -199,7 +199,7 @@ test(
 	async () => {
 		const settings = Settings.isolated();
 		const siblingSettings = Settings.isolated();
-		cfgDisplayHideToolActivity.set(siblingSettings, false);
+		cfgDisplayToolActivity.set(siblingSettings, 'detailed');
 		const app = fixture(settings);
 		app.emit('session_start', {});
 		app.emit('tool_execution_start', { toolCallId: 'call_1', toolName: 'bash', args: { command: 'sleep 1' } });
@@ -210,27 +210,27 @@ test(
 		expect(await app.details())
 			.toContain('sleep 1');
 
-		cfgDisplayHideToolActivity.set(settings, true);
+		cfgDisplayToolActivity.set(settings, 'hidden');
 		await Promise.resolve();
 
 		expect(app.widget())
 			.toContain('sleep 1');
 
 		app.tick();
-		cfgDisplayHideToolActivity.set(siblingSettings, true);
+		cfgDisplayToolActivity.set(siblingSettings, 'hidden');
 		await Promise.resolve();
 
 		expect(app.widget())
 			.toContain('sleep 1');
 
-		cfgDisplayHideToolActivity.set(settings, false);
+		cfgDisplayToolActivity.set(settings, 'detailed');
 		await Promise.resolve();
 
 		expect(app.widget())
 			.toBeUndefined();
 
 		app.emit('session_shutdown', {});
-		cfgDisplayHideToolActivity.set(settings, true);
+		cfgDisplayToolActivity.set(settings, 'hidden');
 		await Promise.resolve();
 
 		expect(app.widget())

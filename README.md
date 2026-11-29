@@ -9,7 +9,7 @@ An unofficial [OMP](https://oh-my-pi.dev) plugin for compact tool history and li
 
 ## Requirements
 
-- OMP host version `19.2.1` or later (`@oh-my-pi/pi-coding-agent` and `@oh-my-pi/pi-tui`).
+- OMP host version `19.3.0` or later (`@oh-my-pi/pi-coding-agent` and `@oh-my-pi/pi-tui`).
 
 ## Install
 
@@ -87,7 +87,7 @@ You can add `extension-module:activity` to `disabledExtensions` in your OMP conf
 - Task calls display reported subagent names, active tool names and targets (or current intent when no target is available), and states.
 - Active subagents take precedence over completed siblings.
 - Terminal states remain visible until the parent task settles.
-- The widget appears only while OMP's built-in tool activity is hidden (`display.hideToolActivity`).
+- The widget appears only while OMP's built-in tool activity is hidden (`display.toolActivity` set to `hidden`).
 
 ![Live activity widget rendered at normal and narrow widths](docs/images/live-activity.webp)
 
@@ -109,7 +109,7 @@ You can add `extension-module:activity` to `disabledExtensions` in your OMP conf
 - Individual child-agent tools are not archived across restarts.
 - Full details reflect content and metadata available from OMP, subject to existing host truncation and artifact retention.
 - Binary image payloads are summarized rather than decoded.
-- Requires OMP host version `19.2.1` or later.
+- Requires OMP host version `19.3.0` or later.
 
 ## Publishing and release
 
