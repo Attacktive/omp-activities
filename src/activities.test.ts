@@ -194,9 +194,9 @@ test(
 	}
 );
 
-test(
-	'mounts the live widget only while stock tool activity is hidden',
-	async () => {
+test.each(['detailed', 'concise'] as const)(
+	'unmounts the live widget when stock tool activity switches from hidden to %s',
+	async mode => {
 		const settings = Settings.isolated();
 		const siblingSettings = Settings.isolated();
 		cfgDisplayToolActivity.set(siblingSettings, 'detailed');
@@ -223,7 +223,7 @@ test(
 		expect(app.widget())
 			.toContain('sleep 1');
 
-		cfgDisplayToolActivity.set(settings, 'detailed');
+		cfgDisplayToolActivity.set(settings, mode);
 		await Promise.resolve();
 
 		expect(app.widget())
