@@ -1,6 +1,9 @@
 # omp-activities
 
-An unofficial [OMP](https://oh-my-pi.dev) plugin for compact tool history and live activity without extra AI calls.
+An unofficial [OMP](https://oh-my-pi.dev) plugin for searching tool calls in the current session branch without extra AI calls.
+If you only want one transcript row per tool call, OMP’s built-in `concise` mode does that without a plugin.
+With the plugin installed, `/activities` works in every display mode: inspect a call’s elapsed time and search its arguments or output without expanding the transcript.
+When `display.toolActivity` is `hidden`, a temporary widget shows running tools and subagents without adding transcript rows.
 
 > [!NOTE]
 > Not built by the OMP team, and not affiliated with them in any way.
