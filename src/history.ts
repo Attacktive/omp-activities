@@ -38,7 +38,7 @@ function record(value: unknown) {
 	return {};
 }
 
-/* eslint-disable no-control-regex -- deliberate terminal control character and escape sequence stripping */
+/* oxlint-disable no-control-regex -- deliberate terminal control character and escape sequence stripping */
 function cleanText(value: string) {
 	return value
 		.replace(/(?:\x1b]|\x9d)[\s\S]*?(?:\x07|\x1b\\|\x9c)/g, '')
@@ -49,7 +49,7 @@ function cleanText(value: string) {
 		.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, '');
 }
 
-/* eslint-enable no-control-regex */
+/* oxlint-enable no-control-regex */
 
 function cleanTarget(value: unknown) {
 	if (typeof value !== 'string' || !value) {

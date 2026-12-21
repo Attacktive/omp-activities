@@ -5,7 +5,6 @@ coverage/
 *.lcov
 *.log
 *.tsbuildinfo
-.eslintcache
 .cache/
 .env
 .env.*.local
